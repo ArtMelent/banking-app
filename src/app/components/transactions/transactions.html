@@ -1,0 +1,92 @@
+<div class="transactions-container main">
+  <div class="transactions-header">
+    <div class="header-top">
+      <button class="btn btn-back" 
+      (click)="goBack()">
+        ← Back
+      </button>
+      <h1>{{ account()?.name }}</h1>
+    </div>
+    <div class="balance-section">
+      <p class="balance-label">Current Balance</p>
+      <p class="balance-amount">
+        {{ formatCurrency(account()?.balance || 0) }}
+      </p>
+    </div>
+  </div>
+  <div class="controls-section">
+    <div class="search-filter">
+      <!-- Search Box -->
+      <input
+        type="text"
+        placeholder="Search by merchant..."
+        [(ngModel)]="searchTerm"
+        class="search-input"
+      />
+      <select
+        [(ngModel)]="selectedType"
+        class="filter-select"
+      >
+        <option value="all">All Transactions</option>
+        <option value="debit">Debit Only</option>
+        <option value="credit">Credit Only</option>
+      </select>
+
+      <button class="btn btn-secondary" (click)="onSortToggle()">
+        Sort: {{ sortOrder() === 'newest' ? 'Newest First' : 'Oldest First' }}
+      </button>
+    </div>
+
+    <button class="btn btn-primary" (click)="goTransfer()">Transfer Money</button>
+  </div>
+  <div class="transactions-list">
+    @for (transaction of paginatedTransactions(); track transaction.id) {
+      <div class="transaction-item">
+        <div class="transaction-left">
+          <p class="transaction-description">
+            {{ transaction.description }}
+          </p>
+          <p class="transaction-category">
+            {{ transaction.category }}
+          </p>
+        </div>
+        <div class="transaction-center">
+          <p class="transaction-date">
+            {{ formatDate(transaction.date) }}
+          </p>
+        </div>
+        <div class="transaction-right">
+          <p class="transaction-amount" 
+          [style.color]="getAmountColor(transaction.amount)">
+            {{ formatCurrency(transaction.amount) }}
+          </p>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>No transactions found</p>
+      </div>
+    }
+  </div>
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <button
+        class="btn btn-secondary"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1"
+      >
+        Previous
+      </button>
+      <span class="page-info">
+        Page {{ currentPage() }} of {{ totalPages() }}
+      </span>
+      <button
+        class="btn btn-secondary"
+        (click)="nextPage()"
+        [disabled]="currentPage() === totalPages()"
+      >
+        Next
+      </button>
+    </div>
+  }
+</div>

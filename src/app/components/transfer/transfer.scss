@@ -1,0 +1,111 @@
+$primary-color: #667eea;
+$success-color: #4caf50;
+$danger-color: #ef5350;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+.transfer-form {
+  margin-top: $spacing-xl;
+
+  .form-group {
+    position: relative;
+
+    &:last-of-type {
+      margin-bottom: $spacing-xl;
+    }
+  }
+
+  select.form-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 80px;
+
+    &:focus {
+      resize: none; 
+    }
+  }
+}
+
+.info-text {
+  animation: slideDown 0.3s ease-out;
+  padding: $spacing-md;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  border-left: 3px solid $primary-color;
+
+  strong {
+    color: $primary-color;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert {
+  animation: slideUp 0.3s ease-out;
+  border-radius: 6px;
+
+  &.alert-success {
+    background-color: #e8f5e9;
+    border-left-color: $success-color;
+  }
+
+  &.alert-error {
+    background-color: #ffebee;
+    border-left-color: $danger-color;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button[type="submit"] {
+  margin-top: $spacing-lg;
+  transition: all 0.3s ease;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .transfer-container {
+    padding: 1.5rem;
+  }
+
+  .transfer-form {
+    .form-group {
+      margin-bottom: $spacing-md;
+    }
+  }
+}

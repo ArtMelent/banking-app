@@ -1,0 +1,40 @@
+<div class="accounts-container main">
+
+  <!-- Header and Refresh button -->
+  <div class="accounts-header">
+    <h1>My Accounts</h1>
+    <button
+      class="btn btn-secondary"
+      (click)="onRefresh()"
+      [disabled]="isLoading()"
+    >
+      {{ isLoading() ? 'Loading...' : 'Refresh' }}
+    </button>
+  </div>
+
+  <!-- Accounts grid -->
+  <div class="accounts-grid">
+  @for (account of accounts(); track account.id) {
+    <div class="account-card" 
+      (click)="viewTransactions(account.id)"
+    >
+      <div class="account-header">
+        <h3>{{ account.name }}</h3>
+        <p class="account-number">
+          {{ maskAccountNumber(account.accountNumber) }}
+        </p>
+      </div>
+      <div class="account-footer">
+        <p class="balance-label">Balance</p>
+        <p class="balance-amount">
+          {{ formatCurrency(account.balance) }}
+        </p>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>No accounts found</p>
+    </div>
+  }
+</div>
+</div>

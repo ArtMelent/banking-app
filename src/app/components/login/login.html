@@ -1,0 +1,65 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Banking App</h1>
+    <p class="subtitle">Login to your account</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="test@bank.com"
+          class="form-input"
+          [class.is-invalid]="email?.invalid && email?.touched"
+        />
+        @if (email?.invalid && email?.touched) {
+          <div class="error-message">
+            @if (email?.errors?.['required']) {
+              <span>Email is required</span>
+            }
+            @if (email?.errors?.['email']) {
+              <span>Enter a valid email address</span>
+            }
+          </div>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Minimum 6 characters"
+          class="form-input"
+          [class.is-invalid]="password?.invalid && password?.touched"
+        />
+        @if (password?.invalid && password?.touched) {
+          <div class="error-message">
+            @if (password?.errors?.['required']) {
+              <span>Password is required</span>
+            }
+            @if (password?.errors?.['minlength']) {
+              <span>Password must be at least 6 characters</span>
+            }
+          </div>
+        }
+      </div>
+      @if (errorMessage()) {
+        <div class="alert alert-error">
+          {{ errorMessage() }}
+        </div>
+      }
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="isLoading() || loginForm.invalid"
+      >
+        {{ isLoading() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+    <p class="hint-text">
+      Demo credentials: <strong>test@bank.com</strong> / <strong>123456</strong>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+$spacing-md: 1rem;
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .app-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+}

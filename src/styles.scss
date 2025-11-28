@@ -1,1 +1,526 @@
-/* You can add global styles to this file, and also import other style files */
+$primary-color: #667eea;
+$primary-dark: #5568d3;
+$primary-light: rgba(102, 126, 234, 0.1);
+$secondary-color: #764ba2;
+$danger-color: #ef5350;
+$success-color: #4caf50;
+$text-color: #333;
+$text-light: #999;
+$border-color: #ddd;
+$background-color: #f5f5f5;
+$white: #fff;
+
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+$border-radius: 4px;
+$border-radius-lg: 8px;
+
+$font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base: 1rem;
+$font-size-sm: 0.875rem;
+$font-size-lg: 1.1rem;
+$font-size-xl: 1.25rem;
+$font-size-xxl: 1.75rem;
+
+@mixin button-base {
+  padding: $spacing-md $spacing-lg;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  font-size: $font-size-base;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin form-input-base {
+  width: 100%;
+  padding: $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  transition: border-color 0.3s;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+
+  &.is-invalid {
+    border-color: $danger-color;
+  }
+}
+
+@mixin card-base {
+  background: $white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@mixin gradient-primary {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: $font-size-base;
+}
+
+body {
+  font-family: $font-family;
+  background-color: $background-color;
+  color: $text-color;
+  line-height: 1.6;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  @include gradient-primary;
+  color: $white;
+  padding: $spacing-md 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+// .header-content {
+//   max-width: 1200px;
+//   margin: 0 auto;
+//   padding: 0 $spacing-md;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+// }
+
+// .app-title {
+//   font-size: 1.5rem;
+//   font-weight: 600;
+// }
+
+.main-content:has(.main) {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: $spacing-xl auto;
+  padding: 0 $spacing-md;
+}
+
+.btn {
+  @include button-base;
+
+  &.btn-primary {
+    background-color: $primary-color;
+    color: $white;
+
+    &:hover:not(:disabled) {
+      background-color: $primary-dark;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #e0e0e0;
+    color: $text-color;
+
+    &:hover:not(:disabled) {
+      background-color: #d0d0d0;
+    }
+  }
+
+  &.btn-danger {
+    background-color: $danger-color;
+    color: $white;
+
+    &:hover:not(:disabled) {
+      background-color: #e53935;
+    }
+  }
+
+  &.btn-back {
+    background-color: transparent;
+    color: $primary-color;
+    padding: $spacing-sm $spacing-md;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      color: $primary-dark;
+    }
+  }
+
+  &.btn-large {
+    width: 100%;
+    padding: $spacing-md;
+    font-size: $font-size-lg;
+  }
+}
+
+// ============================================
+// FORMS
+// ============================================
+
+.form-group {
+  margin-bottom: $spacing-lg;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: 600;
+    color: $text-color;
+  }
+}
+
+.form-input,
+.filter-select,
+.search-input {
+  @include form-input-base;
+}
+
+.error-message {
+  color: $danger-color;
+  font-size: $font-size-sm;
+  margin-top: $spacing-xs;
+}
+
+.info-text {
+  color: $text-light;
+  font-size: $font-size-sm;
+  margin-top: $spacing-sm;
+}
+
+.alert {
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-md;
+
+  &.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid $danger-color;
+  }
+
+  &.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid $success-color;
+  }
+}
+
+.account-card {
+  @include card-base;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: $primary-color;
+  }
+
+  .account-header {
+    margin-bottom: $spacing-md;
+
+    h3 {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-xs;
+    }
+  }
+
+  .account-number {
+    color: $text-light;
+    font-size: $font-size-sm;
+  }
+
+  .account-footer {
+    padding-top: $spacing-md;
+    border-top: 1px solid #eee;
+  }
+
+  .balance-label {
+    color: $text-light;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-xs;
+  }
+
+  .balance-amount {
+    font-size: $font-size-xxl;
+    font-weight: 700;
+    color: $text-color;
+  }
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  border-bottom: 1px solid #eee;
+  background: $white;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-sm;
+
+  .transaction-left {
+    flex: 1;
+  }
+
+  .transaction-description {
+    font-weight: 600;
+    color: $text-color;
+  }
+
+  .transaction-category {
+    color: $text-light;
+    font-size: $font-size-sm;
+  }
+
+  .transaction-center {
+    flex: 0.8;
+    text-align: center;
+  }
+
+  .transaction-date {
+    color: $text-light;
+    font-size: $font-size-sm;
+  }
+
+  .transaction-right {
+    flex: 0.8;
+    text-align: right;
+  }
+
+  .transaction-amount {
+    font-weight: 700;
+    font-size: $font-size-lg;
+  }
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  @include gradient-primary;
+  padding: $spacing-md;
+}
+
+.login-card {
+  @include card-base;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+  h1 {
+    text-align: center;
+    color: $primary-color;
+    margin-bottom: $spacing-sm;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: $text-light;
+    margin-bottom: $spacing-xl;
+  }
+
+  .login-form {
+    margin-bottom: $spacing-lg;
+  }
+
+  .hint-text {
+    text-align: center;
+    color: $text-light;
+    font-size: $font-size-sm;
+  }
+}
+
+.accounts-container {
+  margin-bottom: $spacing-xl;
+}
+
+.accounts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-lg;
+}
+
+.transactions-container {
+  @include card-base;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.transactions-header {
+  margin-bottom: $spacing-xl;
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  .balance-section {
+    padding: $spacing-md;
+    background-color: $background-color;
+    border-radius: $border-radius;
+  }
+}
+
+.controls-section {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+
+  .search-filter {
+    display: flex;
+    gap: $spacing-md;
+    flex: 1;
+    min-width: 300px;
+    flex-wrap: wrap;
+
+    .search-input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .filter-select {
+      min-width: 150px;
+    }
+  }
+}
+
+.transactions-list {
+  margin-bottom: $spacing-xl;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+
+  .page-info {
+    font-weight: 600;
+    color: $primary-color;
+  }
+}
+
+.transfer-container {
+  @include card-base;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.transfer-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.transfer-form {
+  margin-top: $spacing-xl;
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-xl * 1.5;
+  color: $text-light;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin: $spacing-md auto;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-section {
+    flex-direction: column;
+
+    .search-filter {
+      flex-direction: column;
+    }
+  }
+
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    .transaction-right {
+      text-align: left;
+    }
+  }
+
+  .transfer-container {
+    max-width: 100%;
+  }
+
+  .transactions-list {
+    .transaction-center {
+      flex: 1;
+      text-align: left;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.25rem;
+  }
+
+  .accounts-grid {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+
+  .btn {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+
+  .transaction-item {
+    .transaction-left {
+      flex: 1;
+    }
+  }
+}
